@@ -19,6 +19,7 @@
 package com.github.ontio.service.impl;
 
 import com.alibaba.fastjson.JSONObject;
+import com.github.ontio.common.Address;
 import com.github.ontio.config.ParamsConfig;
 import com.github.ontio.core.governance.PeerPoolItem;
 import com.github.ontio.exception.ExplorerException;
@@ -987,7 +988,8 @@ public class NodesServiceImpl implements INodesService {
             Long fu = 0L;
             Long fp = calculationNode.getInitPos();
             for (String address : foundationAddresses) {
-                String authorizeInfo = sdk.getAuthorizeInfo(publicKey, address);
+                Address addr = Address.decodeBase58(address);
+                String authorizeInfo = sdk.getAuthorizeInfo(publicKey, addr);
                 Long consensusPos = 0L;
                 if (!StringUtils.isEmpty(authorizeInfo)) {
                     consensusPos = JSONObject.parseObject(authorizeInfo).getLong("consensusPos");
@@ -1376,6 +1378,12 @@ public class NodesServiceImpl implements INodesService {
 
     @Override
     public ResponseBean getAddressRegisterNodeList(String address) {
+        Address addr;
+        try {
+            addr = Address.decodeBase58(address);
+        } catch (Exception e) {
+            return new ResponseBean(ErrorInfo.PARAM_ERROR.code(), ErrorInfo.PARAM_ERROR.desc(), null);
+        }
         RegisterNodeDto result = new RegisterNodeDto();
         initSDK();
         try {
@@ -1415,7 +1423,7 @@ public class NodesServiceImpl implements INodesService {
                             status = 2;
                         } else if (item.status == 5) {
                             // 黑名单节点为退出状态
-                            String authorizeInfo = sdk.getAuthorizeInfo(publicKey, address);
+                            String authorizeInfo = sdk.getAuthorizeInfo(publicKey, addr);
                             if (StringUtils.hasLength(authorizeInfo)) {
                                 JSONObject jsonObject = JSONObject.parseObject(authorizeInfo);
                                 initPos = jsonObject.getLong("withdrawUnfreezePos");
@@ -1424,7 +1432,7 @@ public class NodesServiceImpl implements INodesService {
                             }
                         }
                     } else {
-                        String authorizeInfo = sdk.getAuthorizeInfo(publicKey, address);
+                        String authorizeInfo = sdk.getAuthorizeInfo(publicKey, addr);
                         if (StringUtils.hasLength(authorizeInfo)) {
                             JSONObject jsonObject = JSONObject.parseObject(authorizeInfo);
                             initPos = jsonObject.getLong("withdrawUnfreezePos");
@@ -1461,6 +1469,12 @@ public class NodesServiceImpl implements INodesService {
     }
 
     public ResponseBean getNodeOnChainConfig(String address, String publicKey) {
+        Address addr;
+        try {
+            addr = Address.decodeBase58(address);
+        } catch (Exception e) {
+            return new ResponseBean(ErrorInfo.PARAM_ERROR.code(), ErrorInfo.PARAM_ERROR.desc(), null);
+        }
         NodeManagementDto nodeManagementDto = new NodeManagementDto();
         NodeInspire nodeInspire = nodeInspireMapper.selectByPrimaryKey(publicKey);
         if (nodeInspire != null) {
@@ -1507,7 +1521,7 @@ public class NodesServiceImpl implements INodesService {
                 nodeManagementDto.setFeeSharingRatioUserT2(attributes.getLong("t2StakeCost") + "%");
             }
 
-            String authorizeInfoStr = sdk.getAuthorizeInfo(publicKey, address);
+            String authorizeInfoStr = sdk.getAuthorizeInfo(publicKey, addr);
             if (StringUtils.hasLength(authorizeInfoStr)) {
                 JSONObject authorizeInfo = JSONObject.parseObject(authorizeInfoStr);
                 Long withdrawPos = authorizeInfo.getLong("withdrawPos");
@@ -1564,6 +1578,12 @@ public class NodesServiceImpl implements INodesService {
 
     @Override
     public ResponseBean getAddressRegisterNodeOnt(String address) {
+        Address addr;
+        try {
+            addr = Address.decodeBase58(address);
+        } catch (Exception e) {
+            return new ResponseBean(ErrorInfo.PARAM_ERROR.code(), ErrorInfo.PARAM_ERROR.desc(), null);
+        }
         long registerNodeOnt = 0;
         List<NodeInfoOffChain> registerNodeList = nodeInfoOffChainMapper.selectAllRegisterNodeInfo(address);
         if (!CollectionUtils.isEmpty(registerNodeList)) {
@@ -1577,7 +1597,7 @@ public class NodesServiceImpl implements INodesService {
                         Long initPos = peerPoolInfo.getLong("initPos");
                         registerNodeOnt += initPos;
                     }
-                    String authorizeInfoStr = sdk.getAuthorizeInfo(publicKey, address);
+                    String authorizeInfoStr = sdk.getAuthorizeInfo(publicKey, addr);
                     if (StringUtils.hasLength(authorizeInfoStr)) {
                         JSONObject authorizeInfo = JSONObject.parseObject(authorizeInfoStr);
                         Long withdrawPos = authorizeInfo.getLong("withdrawPos");

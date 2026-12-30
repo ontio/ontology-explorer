@@ -32,7 +32,7 @@ public class SummaryController {
         this.summaryService = summaryService;
     }
 
-
+    @RequestLimit(count = 30)
     @ApiOperation(value = "Get blockchain latest summary information")
     @GetMapping(value = "/v2/summary/blockchain/latest-info")
     public ResponseBean getBlockChainLatestInfo() {
@@ -41,6 +41,7 @@ public class SummaryController {
         return summaryService.getBlockChainLatestInfo();
     }
 
+    @RequestLimit(count = 30)
     @ApiOperation(value = "Get blockchain tps information")
     @GetMapping(value = "/v2/summary/blockchain/tps")
     public ResponseBean getBlockChainTps() {
@@ -50,7 +51,7 @@ public class SummaryController {
         return summaryService.getBlockChainTps();
     }
 
-    @RequestLimit(count = 120)
+    @RequestLimit(count = 30)
     @ApiOperation(value = "Get blockchain daily summary information")
     @GetMapping(value = "/v2/summary/blockchain/daily")
     public ResponseBean getBlockChainSummary(@RequestParam("start_time") Long startTime,
@@ -65,7 +66,7 @@ public class SummaryController {
     }
 
 
-    @RequestLimit(count = 120)
+    @RequestLimit(count = 30)
     @ApiOperation(value = "Get contract daily summary information")
     @GetMapping(value = "/v2/summary/contracts/{contract_hash}/daily")
     public ResponseBean getContractSummary(@PathVariable("contract_hash") @Length(min = 40, max = 40, message = "Incorrect contract hash") String contractHash,
@@ -80,7 +81,7 @@ public class SummaryController {
         return summaryService.getContractDailySummary(contractHash, startTime, endTime);
     }
 
-
+    @RequestLimit(count = 30)
     @ApiOperation(value = "Get ONT,ONG total supply")
     @GetMapping(value = "/v2/summary/native/totalsupply")
     public ResponseBean queryNativeTotalSupply() {
@@ -89,7 +90,7 @@ public class SummaryController {
         return rs;
     }
 
-
+    @RequestLimit(count = 30)
     @ApiOperation(value = "Get ONT,ONG total supply")
     @GetMapping(value = "/api/v1/explorer/summary/native/totalsupply")
     public ResponseBean queryNativeTotalSupplyV1() {
@@ -98,6 +99,7 @@ public class SummaryController {
         return rs;
     }
 
+    @RequestLimit(count = 30)
     @ApiOperation(value = "Get ONT,ONG total circulating supply")
     @GetMapping(value = "/v2/summary/native/circulating-supply/{token}")
     public BigDecimal queryNativeTotalCirculatingSupply(@PathVariable String token) {
@@ -106,6 +108,7 @@ public class SummaryController {
         return rs;
     }
 
+    @RequestLimit(count = 30)
     @ApiOperation(value = "Get ONT,ONG total supply")
     @GetMapping(value = "/v2/summary/native/total-supply/{token}")
     public BigDecimal queryNativeTotalSupply(@PathVariable String token) {
@@ -118,6 +121,7 @@ public class SummaryController {
         }
     }
 
+    @RequestLimit(count = 30)
     @ApiOperation(value = "Get ONT,ONG token info")
     @GetMapping(value = "/v2/api/{token}/info")
     public List<TokenInfoDto> queryTokenInfo(@PathVariable String token) {

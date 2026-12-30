@@ -42,7 +42,7 @@ public class AddressController {
     }
 
 
-    @RequestLimit(count = 120)
+    @RequestLimit(count = 30)
     @ApiOperation(value = "Get address balance")
     @GetMapping(value = "/{address}/{token_type}/balances")
     public ResponseBean queryAddressBalance(
@@ -58,7 +58,7 @@ public class AddressController {
     }
 
 
-    @RequestLimit(count = 120)
+    @RequestLimit(count = 30)
     @ApiOperation(value = "Get address balance by assetName")
     @GetMapping(value = "/{address}/balances")
     public ResponseBean queryAddressBalanceByAssetName(
@@ -79,7 +79,7 @@ public class AddressController {
     }
 
 
-    @RequestLimit(count = 120)
+    @RequestLimit(count = 30)
     @ApiOperation(value = "Get address transfer transaction list by params", notes = "(begin_time+end_time) or " +
             "(page_number+page_size)")
     @GetMapping(value = "/{address}/transactions")
@@ -103,7 +103,7 @@ public class AddressController {
         return rs;
     }
 
-    @RequestLimit(count = 120)
+    @RequestLimit(count = 30)
     @ApiOperation(value = "Get address transfer transaction list by params+assetName", notes = "(begin_time+end_time) or " +
             "(page_number+page_size) or (end_time+page_size)")
     @GetMapping(value = "/{address}/{asset_name}/transactions")
@@ -142,7 +142,7 @@ public class AddressController {
         return rs;
     }
 
-    @RequestLimit(count = 120)
+    @RequestLimit(count = 30)
     @ApiOperation(value = "Get address daily aggregations by ont/ong token")
     @GetMapping(value = "/{address}/daily")
     public ResponseBean queryDailyAggregation(
@@ -153,7 +153,7 @@ public class AddressController {
         return addressService.queryDailyAggregation(address, token, from, to);
     }
 
-    @RequestLimit(count = 120)
+    @RequestLimit(count = 30)
     @ApiOperation(value = "Get address daily aggregations by specific token type")
     @GetMapping(value = "/{address}/{token_type}/daily")
     public ResponseBean queryDailyAggregationOfTokenType(
@@ -165,7 +165,7 @@ public class AddressController {
         return addressService.queryDailyAggregationOfTokenType(address, tokenType, from, to);
     }
 
-    @RequestLimit(count = 120)
+    @RequestLimit(count = 30)
     @ApiOperation(value = "Get address daily rankings by ranking ids and ranking duration")
     @GetMapping(value = "/rankings")
     public ResponseBean queryRankings(
@@ -174,7 +174,7 @@ public class AddressController {
         return addressService.queryRankings(rankingIds, duration);
     }
 
-    @RequestLimit(count = 120)
+    @RequestLimit(count = 30)
     @ApiOperation(value = "Get address transfer transaction list by params", notes = "(page_number+page_size)")
     @GetMapping(value = "/{address}/txs")
     public ResponseBean queryAddressTransferTxsWithTotal(
@@ -185,7 +185,7 @@ public class AddressController {
         return addressService.queryTransferTxsWithTotalByPage(address, assetName, pageNumber, pageSize);
     }
 
-    @RequestLimit(count = 120)
+    @RequestLimit(count = 30)
     @ApiOperation(value = "Get address transfer transaction list of token type by params", notes = "(page_number+page_size)")
     @GetMapping(value = "/{address}/{token_type}/txs")
     public ResponseBean queryAddressTransferTxsOfTokenType(

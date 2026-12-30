@@ -38,7 +38,7 @@ public class TokenController {
         this.tokenService = tokenService;
     }
 
-
+    @RequestLimit(count = 30)
     @ApiOperation(value = "Get token list by token type")
     @GetMapping(value = "/{token_type}")
     public ResponseBean queryTokensByPage(
@@ -54,7 +54,7 @@ public class TokenController {
         return rs;
     }
 
-
+    @RequestLimit(count = 30)
     @ApiOperation(value = "Get token detail by token type and contracthash")
     @GetMapping(value = "/{token_type}/{contract_hash}")
     public ResponseBean queryTokenDetail(@PathVariable("token_type") @Pattern(regexp = "oep4|OEP4|oep5|OEP5|oep8|OEP8|orc20|ORC20|orc721|ORC721|orc1155|ORC1155", message = "Incorrect token type") String tokenType,
@@ -66,7 +66,7 @@ public class TokenController {
         return rs;
     }
 
-    @RequestLimit(count = 120)
+    @RequestLimit(count = 30)
     @ApiOperation(value = "Get oep8 token transaction list by token name")
     @GetMapping(value = "/oep8/{contract_hash}/{token_name}/transactions")
     public ResponseBean queryOep8TxsByPage(@PathVariable("contract_hash") @Length(min = 40, max = 40, message = "Incorrect " +
@@ -81,7 +81,7 @@ public class TokenController {
         return rs;
     }
 
-    @RequestLimit(count = 120)
+    @RequestLimit(count = 30)
     @ApiOperation(value = "Get token daily aggregations for specific token type")
     @GetMapping(value = "/{token_type}/{contract_hash}/daily")
     public ResponseBean queryDailyAggregation(
@@ -95,7 +95,7 @@ public class TokenController {
         return tokenService.queryDailyAggregations(tokenType, contractHash, from, to);
     }
 
-    @RequestLimit(count = 120)
+    @RequestLimit(count = 30)
     @ApiOperation(value = "Get token rankings")
     @GetMapping(value = "/rankings")
     public ResponseBean queryRankings(
@@ -107,7 +107,7 @@ public class TokenController {
         return tokenService.queryRankings(rankingIds, duration);
     }
 
-    @RequestLimit(count = 120)
+    @RequestLimit(count = 30)
     @ApiOperation(value = "Get token price in fiat")
     @GetMapping(value = "/prices")
     public ResponseBean queryPrice(
@@ -119,7 +119,7 @@ public class TokenController {
         return tokenService.queryPrice(token, fiat);
     }
 
-
+    @RequestLimit(count = 30)
     @ApiOperation(value = "Get oep logos")
     @GetMapping(value = "/logos")
     public ResponseBean queryOepLogos(@RequestParam("contract_hash") @Length(min = 40, max = 42, message = "Incorrect contract hash") String contractHash,

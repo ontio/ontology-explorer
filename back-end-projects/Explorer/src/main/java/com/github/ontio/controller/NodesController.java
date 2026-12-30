@@ -49,6 +49,7 @@ public class NodesController {
         this.ontSdkService = ontSdkService;
     }
 
+    @RequestLimit(count = 30)
     @ApiOperation(value = "Get block count to next round")
     @GetMapping(value = "/block-count-to-next-round")
     public ResponseBean getBlkCountToNxtRnd() {
@@ -65,6 +66,7 @@ public class NodesController {
         return new ResponseBean(ErrorInfo.SUCCESS.code(), ErrorInfo.SUCCESS.desc(), result);
     }
 
+    @RequestLimit(count = 30)
     @ApiOperation(value = "Get block height and time of round history")
     @GetMapping(value = "/round-history")
     public ResponseBean getRndHistory(@RequestParam("page_size") @Max(10) @Min(1) int pageSize,
@@ -73,6 +75,7 @@ public class NodesController {
         return new ResponseBean(ErrorInfo.SUCCESS.code(), ErrorInfo.SUCCESS.desc(), result);
     }
 
+    @RequestLimit(count = 30)
     @ApiOperation(value = "Get the number of current staking round")
     @GetMapping(value = "/current-staking-cycle")
     public ResponseBean getCurrentStakingCycle() {
@@ -83,6 +86,7 @@ public class NodesController {
         return new ResponseBean(ErrorInfo.SUCCESS.code(), ErrorInfo.SUCCESS.desc(), currentStakingView);
     }
 
+    @RequestLimit(count = 30)
     @ApiOperation(value = "Get total ONT stakes and percentage total ONT stakes of total supply")
     @GetMapping(value = "/current-total-stakes")
     public ResponseBean getCurrentTotalStake() {
@@ -98,6 +102,7 @@ public class NodesController {
         return new ResponseBean(ErrorInfo.SUCCESS.code(), ErrorInfo.SUCCESS.desc(), result);
     }
 
+    @RequestLimit(count = 30)
     @ApiOperation(value = "Get candidate nodes information")
     @GetMapping(value = "/current-stakes")
     public ResponseBean getCurrentStake(@RequestParam(value = "public_key", required = false) String publicKey) {
@@ -116,6 +121,7 @@ public class NodesController {
         return new ResponseBean(ErrorInfo.SUCCESS.code(), ErrorInfo.SUCCESS.desc(), singleNodeInfo);
     }
 
+    @RequestLimit(count = 30)
     @ApiOperation(value = "Get nodes register information")
     @GetMapping(value = "/off-chain-infos")
     public ResponseBean getOffChainInfo(@RequestParam(value = "node_type", defaultValue = "-1") Integer nodeType) {
@@ -135,6 +141,7 @@ public class NodesController {
         return new ResponseBean(ErrorInfo.SUCCESS.code(), ErrorInfo.SUCCESS.desc(), nodeInfoList);
     }
 
+    @RequestLimit(count = 30)
     @ApiOperation(value = "Get candidate and consensus node information by public key")
     @GetMapping(value = "/on-chain-info")
     public ResponseBean getCurrentStakeByPublicKey(@RequestParam("public_key") @Length(min = 56, max = 128, message = "invalid public key") String publicKey) {
@@ -145,6 +152,7 @@ public class NodesController {
         return new ResponseBean(ErrorInfo.SUCCESS.code(), ErrorInfo.SUCCESS.desc(), nodeInfoList);
     }
 
+    @RequestLimit(count = 30)
     @ApiOperation(value = "Get open node register information by public key")
     @GetMapping(value = "/off-chain-info")
     public ResponseBean getOpenOffChainInfoByPublicKey(@RequestParam("public_key") @Length(min = 56, max = 128, message = "invalid public key") String publicKey) {
@@ -155,6 +163,7 @@ public class NodesController {
         return new ResponseBean(ErrorInfo.SUCCESS.code(), ErrorInfo.SUCCESS.desc(), nodeInfoList);
     }
 
+    @RequestLimit(count = 30)
     @ApiOperation(value = "Get node register information by public key")
     @GetMapping(value = "/off-chain-info/public")
     public ResponseBean getOffChainInfoByPublicKey(@RequestParam("public_key") @Length(min = 56, max = 128, message = "invalid public key") String publicKey,
@@ -166,6 +175,7 @@ public class NodesController {
         return new ResponseBean(ErrorInfo.SUCCESS.code(), ErrorInfo.SUCCESS.desc(), nodeInfoList);
     }
 
+    @RequestLimit(count = 30)
     @ApiOperation(value = "Get reward per 10000 ONT stake unit")
     @GetMapping(value = "/bonus-histories")
     public ResponseBean getBonusHistories() {
@@ -176,6 +186,7 @@ public class NodesController {
         return new ResponseBean(ErrorInfo.NOT_FOUND.code(), ErrorInfo.NOT_FOUND.desc(), nodeBonusList);
     }
 
+    @RequestLimit(count = 30)
     @ApiOperation(value = "Get latest reward per 10000 ONT stake unit by public key")
     @GetMapping(value = "/latest-bonus")
     public ResponseBean getLatestBonusByAddress(
@@ -195,6 +206,7 @@ public class NodesController {
         return new ResponseBean(ErrorInfo.SUCCESS.code(), ErrorInfo.SUCCESS.desc(), nodeBonus);
     }
 
+    @RequestLimit(count = 30)
     @ApiOperation(value = "Get candidate and consensus nodes information with bonus")
     @GetMapping(value = "/latest-bonuses-with-infos")
     public ResponseBean getLatestBonusesWithInfos() {
@@ -205,6 +217,7 @@ public class NodesController {
         return new ResponseBean(ErrorInfo.NOT_FOUND.code(), ErrorInfo.NOT_FOUND.desc(), nodeBonusList);
     }
 
+    @RequestLimit(count = 30)
     @ApiOperation(value = "Get candidate nodes information by name")
     @GetMapping(value = "/latest-bonuses-with-infos/search")
     public ResponseBean searchNodeOnChainWithBonus(@RequestParam("name") @Length(min = 1, max = 100, message = "invalid name") String name) {
@@ -215,6 +228,7 @@ public class NodesController {
         return new ResponseBean(ErrorInfo.SUCCESS.code(), ErrorInfo.SUCCESS.desc(), nodeInfoOnChainWithBonus);
     }
 
+    @RequestLimit(count = 30)
     @ApiOperation(value = "Get all node in network")
     @GetMapping(value = "/all-in-network")
     public ResponseBean getAllNodes() {
@@ -225,6 +239,7 @@ public class NodesController {
         return new ResponseBean(ErrorInfo.SUCCESS.code(), ErrorInfo.SUCCESS.desc(), netNodeInfoLst);
     }
 
+    @RequestLimit(count = 30)
     @ApiOperation(value = "Get active node in network")
     @GetMapping(value = "/active-in-network")
     public ResponseBean getActiveNodes() {
@@ -235,6 +250,7 @@ public class NodesController {
         return new ResponseBean(ErrorInfo.SUCCESS.code(), ErrorInfo.SUCCESS.desc(), netNodeInfoLst);
     }
 
+    @RequestLimit(count = 30)
     @ApiOperation(value = "Get the count of sync nodes")
     @GetMapping(value = "/sync-node-count")
     public ResponseBean getSyncNodeCount() {
@@ -245,6 +261,7 @@ public class NodesController {
         return new ResponseBean(ErrorInfo.SUCCESS.code(), ErrorInfo.SUCCESS.desc(), count);
     }
 
+    @RequestLimit(count = 30)
     @ApiOperation(value = "Get the count of candidate nodes")
     @GetMapping(value = "/candidate-node-count")
     public ResponseBean getCandidateNodeCount() {
@@ -255,6 +272,7 @@ public class NodesController {
         return new ResponseBean(ErrorInfo.SUCCESS.code(), ErrorInfo.SUCCESS.desc(), count);
     }
 
+    @RequestLimit(count = 30)
     @ApiOperation(value = "Get the count of consensus nodes")
     @GetMapping(value = "/consensus-node-count")
     public ResponseBean getConsensusNodeCount() {
@@ -265,6 +283,7 @@ public class NodesController {
         return new ResponseBean(ErrorInfo.SUCCESS.code(), ErrorInfo.SUCCESS.desc(), count);
     }
 
+    @RequestLimit(count = 30)
     @ApiOperation(value = "Get the count of nodes")
     @GetMapping(value = "/count")
     public ResponseBean getNodeCount() {
@@ -283,6 +302,7 @@ public class NodesController {
         return new ResponseBean(ErrorInfo.SUCCESS.code(), ErrorInfo.SUCCESS.desc(), result);
     }
 
+    @RequestLimit(count = 30)
     @ApiOperation(value = "Get the nodes rank change info")
     @GetMapping(value = "/rank-change")
     public ResponseBean getNodeRankChange(@RequestParam(value = "is-desc", defaultValue = "true") Boolean isDesc) {
@@ -293,6 +313,7 @@ public class NodesController {
         return new ResponseBean(ErrorInfo.SUCCESS.code(), ErrorInfo.SUCCESS.desc(), nodePositionChangeList);
     }
 
+    @RequestLimit(count = 30)
     @ApiOperation(value = "Get node rank in history")
     @GetMapping(value = "/ranks/history")
     public ResponseBean getNodeRankHistory() {
@@ -303,6 +324,7 @@ public class NodesController {
         return new ResponseBean(ErrorInfo.SUCCESS.code(), ErrorInfo.SUCCESS.desc(), nodePositionChangeList);
     }
 
+    @RequestLimit(count = 30)
     @ApiOperation(value = "Get governance info by peer public key")
     @GetMapping(value = "/governance-info")
     public ResponseBean getGovernanceInfo(
@@ -315,6 +337,7 @@ public class NodesController {
         return new ResponseBean(ErrorInfo.SUCCESS.code(), ErrorInfo.SUCCESS.desc(), response);
     }
 
+    @RequestLimit(count = 30)
     @ApiOperation(value = "Get nodes inspire")
     @GetMapping(value = "/inspire/all")
     public ResponseBean getNodesInspire(
@@ -326,6 +349,7 @@ public class NodesController {
         return new ResponseBean(ErrorInfo.SUCCESS.code(), ErrorInfo.SUCCESS.desc(), response);
     }
 
+    @RequestLimit(count = 30)
     @ApiOperation(value = "Get node inspire by public key")
     @GetMapping(value = "/inspire")
     public ResponseBean getNodesInspireByPublicKey(
@@ -335,6 +359,7 @@ public class NodesController {
         return new ResponseBean(ErrorInfo.SUCCESS.code(), ErrorInfo.SUCCESS.desc(), response);
     }
 
+    @RequestLimit(count = 30)
     @ApiOperation(value = "get calculation node inspire info")
     @GetMapping(value = "/node-incentives/calculation-info")
     public ResponseBean getCalculationNodeIncentivesInfo() {
@@ -342,6 +367,7 @@ public class NodesController {
         return new ResponseBean(ErrorInfo.SUCCESS.code(), ErrorInfo.SUCCESS.desc(), response);
     }
 
+    @RequestLimit(count = 30)
     @ApiOperation(value = "calculate node inspire")
     @PostMapping(value = "/node-incentives/calculation")
     public ResponseBean calculationNodeIncentives(@RequestBody NodeInspireCalculationDto dto) {
@@ -349,6 +375,7 @@ public class NodesController {
         return new ResponseBean(ErrorInfo.SUCCESS.code(), ErrorInfo.SUCCESS.desc(), response);
     }
 
+    @RequestLimit(count = 30)
     @ApiOperation(value = "calculate node inspire")
     @PostMapping(value = "/node-incentives/calculation/v2")
     public ResponseBean calculationNodeIncentivesV2(@RequestBody NodeInspireCalculationDto dto) {
@@ -356,6 +383,7 @@ public class NodesController {
         return new ResponseBean(ErrorInfo.SUCCESS.code(), ErrorInfo.SUCCESS.desc(), response);
     }
 
+    @RequestLimit(count = 30)
     @ApiOperation(value = "calculate user inspire")
     @PostMapping(value = "/user-incentives/calculation")
     public ResponseBean calculationUserIncentives(@RequestBody UserInspireCalculationDto dto) throws SDKException {
@@ -363,6 +391,7 @@ public class NodesController {
         return new ResponseBean(ErrorInfo.SUCCESS.code(), ErrorInfo.SUCCESS.desc(), response);
     }
 
+    @RequestLimit(count = 30)
     @ApiOperation(value = "get all node cycle history")
     @GetMapping(value = "/node-cycle-data/all")
     public ResponseBean getNodeCycleHistoryData(@RequestParam(value = "page_number") @Min(value = 1, message = "Invalid page number") Integer pageNum,
@@ -371,7 +400,7 @@ public class NodesController {
         return new ResponseBean(ErrorInfo.SUCCESS.code(), ErrorInfo.SUCCESS.desc(), response);
     }
 
-
+    @RequestLimit(count = 30)
     @ApiOperation(value = "get all node cycle history by Node Public key")
     @GetMapping(value = "/node-cycle-data")
     public ResponseBean getNodeCycleHistoryDataByPubKey(@RequestParam("public_key") @Length(min = 56, max = 128, message = "invalid public key") String publicKey,
@@ -381,6 +410,7 @@ public class NodesController {
         return new ResponseBean(ErrorInfo.SUCCESS.code(), ErrorInfo.SUCCESS.desc(), response);
     }
 
+    @RequestLimit(count = 30)
     @ApiOperation(value = "query nodes by filter")
     @PostMapping(value = "/get-nodes")
     public ResponseBean getNodes(@RequestBody NodesInfoDto dto) {

@@ -22,7 +22,6 @@ import com.github.ontio.aop.RequestLimit;
 import com.github.ontio.model.common.ResponseBean;
 import com.github.ontio.service.IBlockService;
 import com.github.ontio.util.ErrorInfo;
-import com.github.ontio.util.Helper;
 import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -48,14 +47,14 @@ public class BlockController {
     }
 
 
-
+    @RequestLimit(count = 30)
     @ApiOperation(value = "Get latest block list")
     @GetMapping(value = "/latest-blocks")
     public ResponseBean getLatestBlocks(@RequestParam("count") @Min(1) @Max(50) Integer count) {
         return blockService.queryLatestBlocks(count);
     }
 
-    @RequestLimit(count = 120)
+    @RequestLimit(count = 30)
     @ApiOperation(value = "Get block list by page")
     @GetMapping(value = "/blocks")
     public ResponseBean getBlocksByPage(@RequestParam("page_size") @Min(1) @Max(20) Integer pageSize,
@@ -63,6 +62,7 @@ public class BlockController {
         return blockService.queryBlocksByPage(pageSize, pageNumber);
     }
 
+    @RequestLimit(count = 30)
     @ApiOperation(value = "Get block detail by height or hash")
     @GetMapping(value = "/blocks/{param}")
     public ResponseBean getBlock(@PathVariable("param") String param) {
@@ -77,6 +77,7 @@ public class BlockController {
         }
     }
 
+    @RequestLimit(count = 30)
     @ApiOperation(value = "Get generate block time")
     @GetMapping(value = "/blocks/generate-time")
     public ResponseBean queryBlockGenerateTime(@RequestParam("count") @Max(100) @Min(1) Integer count) {

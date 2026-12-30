@@ -625,9 +625,8 @@ public class OntologySDKService {
         return map;
     }
 
-    public String getAuthorizeInfo(String publicKey, String address) throws SDKException {
+    public String getAuthorizeInfo(String publicKey, Address addr) {
         OntSdk ontSdk = getOntSdk();
-        Address addr = Address.decodeBase58(address);
         return ontSdk.nativevm().governance().getAuthorizeInfo(publicKey, addr);
     }
 

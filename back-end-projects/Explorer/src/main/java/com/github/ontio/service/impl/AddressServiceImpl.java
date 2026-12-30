@@ -5,6 +5,7 @@ import com.alibaba.fastjson.JSONObject;
 import com.github.benmanes.caffeine.cache.Cache;
 import com.github.benmanes.caffeine.cache.Caffeine;
 import com.github.benmanes.caffeine.cache.Expiry;
+import com.github.ontio.common.Address;
 import com.github.ontio.config.ParamsConfig;
 import com.github.ontio.exception.ExplorerException;
 import com.github.ontio.mapper.*;
@@ -1590,6 +1591,13 @@ public class AddressServiceImpl implements IAddressService {
 
     @Override
     public ResponseBean getAddressStakingInfo(String address, String channel, String specificPublicKey) {
+        Address addr;
+        try {
+            addr = Address.decodeBase58(address);
+        } catch (Exception e) {
+            return new ResponseBean(ErrorInfo.PARAM_ERROR.code(), ErrorInfo.PARAM_ERROR.desc(), null);
+        }
+
         List<NodeStakeDto> nodeStakeDtos = new ArrayList<>();
         initSDK();
         if (StringUtils.hasLength(specificPublicKey)) {
@@ -1600,14 +1608,14 @@ public class AddressServiceImpl implements IAddressService {
             if (ConstantParam.CHANNEL_ONTO.equalsIgnoreCase(channel)) {
                 int currentRound = sdk.getGovernanceView();
                 try {
-                    String stakingInfo = sdk.getAuthorizeInfo(specificPublicKey, address);
+                    String stakingInfo = sdk.getAuthorizeInfo(specificPublicKey, addr);
                     putStakingInfoList4Onto(address, stakingInfo, nodeInfoOffChain, nodeStakeDtos, currentRound);
                 } catch (Exception e) {
                     log.error("getAddressStakingInfo error:{},{},{}", address, specificPublicKey, e.getMessage());
                 }
             } else {
                 try {
-                    String stakingInfo = sdk.getAuthorizeInfo(specificPublicKey, address);
+                    String stakingInfo = sdk.getAuthorizeInfo(specificPublicKey, addr);
                     putStakingInfoList(stakingInfo, nodeInfoOffChain, nodeStakeDtos);
                 } catch (Exception e) {
                     log.error("getAddressStakingInfo error:{},{},{}", address, specificPublicKey, e.getMessage());
@@ -1621,7 +1629,7 @@ public class AddressServiceImpl implements IAddressService {
                     String publicKey = nodeInfoOffChain.getPublicKey();
                     try {
                         if (!publicKey.startsWith(ConstantParam.FAKE_NODE_PUBKEY_PREFIX)) {
-                            String stakingInfo = sdk.getAuthorizeInfo(publicKey, address);
+                            String stakingInfo = sdk.getAuthorizeInfo(publicKey, addr);
                             putStakingInfoList4Onto(address, stakingInfo, nodeInfoOffChain, nodeStakeDtos, currentRound);
                         }
                     } catch (Exception e) {
@@ -1633,7 +1641,7 @@ public class AddressServiceImpl implements IAddressService {
                     String publicKey = nodeInfoOffChain.getPublicKey();
                     try {
                         if (!publicKey.startsWith(ConstantParam.FAKE_NODE_PUBKEY_PREFIX)) {
-                            String stakingInfo = sdk.getAuthorizeInfo(publicKey, address);
+                            String stakingInfo = sdk.getAuthorizeInfo(publicKey, addr);
                             putStakingInfoList(stakingInfo, nodeInfoOffChain, nodeStakeDtos);
                         }
                     } catch (Exception e) {

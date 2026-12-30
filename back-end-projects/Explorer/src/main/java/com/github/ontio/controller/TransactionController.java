@@ -55,6 +55,7 @@ public class TransactionController {
         this.transactionService = transactionService;
     }
 
+    @RequestLimit(count = 30)
     @ApiOperation(value = "Get latest transaction list")
     @GetMapping(value = "/latest-transactions")
     public ResponseBean queryLatestTxs(@RequestParam("count") @Max(50) @Min(1) int count) {
@@ -65,7 +66,7 @@ public class TransactionController {
         return rs;
     }
 
-    @RequestLimit(count = 120)
+    @RequestLimit(count = 30)
     @ApiOperation(value = "Get transaction list by page")
     @GetMapping(value = "/transactions")
     public ResponseBean queryTxsByPage(@RequestParam("page_size") @Min(1) @Max(20) Integer pageSize,
@@ -77,6 +78,7 @@ public class TransactionController {
         return rs;
     }
 
+    @RequestLimit(count = 30)
     @ApiOperation(value = "Get latest nonontid transaction list")
     @GetMapping(value = "/latest-nonontid-transactions")
     public ResponseBean queryLatestNonontidTxs(@RequestParam("count") @Max(50) @Min(1) int count) {
@@ -87,7 +89,7 @@ public class TransactionController {
         return rs;
     }
 
-    @RequestLimit(count = 120)
+    @RequestLimit(count = 30)
     @ApiOperation(value = "Get nonontid transaction list by page")
     @GetMapping(value = "/nonontid-transactions")
     public ResponseBean queryNonontidTxsByPage(@RequestParam("page_size") @Min(1) @Max(20) Integer pageSize,
@@ -100,7 +102,7 @@ public class TransactionController {
     }
 
 
-    @RequestLimit(count = 120)
+    @RequestLimit(count = 30)
     @ApiOperation(value = "Get transaction detail by txhash")
     @GetMapping(value = "/transactions/{tx_hash}")
     public ResponseBean queryTxnByHash(@PathVariable("tx_hash") @Length(min = 64, max = 66, message = "Incorrect transaction hash") String txHash) {
@@ -111,19 +113,21 @@ public class TransactionController {
         return rs;
     }
 
-
+    @RequestLimit(count = 30)
     @GetMapping(value = "/transactions/inputdata/{tx_hash}")
     public ResponseBean queryInputDataByTxHash(@PathVariable("tx_hash") @Length(min = 64, max = 66) String txHash) throws IOException, ConnectorException {
         ResponseBean rs = transactionService.queryInputDataByHash(txHash);
         return rs;
     }
 
+    @RequestLimit(count = 30)
     @GetMapping(value = "/transactions/input-data/{txHash}")
     public ResponseBean queryInputDataAndDecode(@PathVariable("txHash") String txHash) {
         ResponseBean rs = transactionService.queryInputDataAndDecode(txHash);
         return rs;
     }
 
+    @RequestLimit(count = 30)
     @GetMapping(value = "/transactions/inputdata/decode/{inputData}")
     public ResponseBean decodeInputData(@PathVariable("inputData") String inputData) {
         ResponseBean rs = transactionService.decodeInputData(inputData);

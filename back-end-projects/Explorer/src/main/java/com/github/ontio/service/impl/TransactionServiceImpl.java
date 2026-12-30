@@ -663,7 +663,7 @@ public class TransactionServiceImpl implements ITransactionService {
                 }
             }
         } catch (Exception e) {
-            log.error("getTransactionPayerByEventLog error", e);
+            log.error("getTransactionPayerByEventLog error:{}", JSONArray.toJSONString(eventLog), e);
         }
         return payer;
     }

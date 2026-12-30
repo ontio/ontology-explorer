@@ -54,7 +54,7 @@ public class ContractController {
         this.contractService = contractService;
     }
 
-
+    @RequestLimit(count = 30)
     @ApiOperation(value = "Get contract list by page")
     @GetMapping
     public ResponseBean queryContractsByPage(@RequestParam("page_size") @Max(20) @Min(1) Integer pageSize,
@@ -65,7 +65,7 @@ public class ContractController {
         return contractService.queryContractsByPage(pageSize, pageNumber);
     }
 
-
+    @RequestLimit(count = 30)
     @ApiOperation("Get contract detail by contract hash")
     @GetMapping(value = "/{contract_hash}")
     public ResponseBean queryContractDetail(@PathVariable("contract_hash") @Length(min = 40, max = 42, message = "Incorrect contract hash") String contractHash) {
@@ -76,7 +76,7 @@ public class ContractController {
     }
 
 
-    @RequestLimit(count = 120)
+    @RequestLimit(count = 30)
     @ApiOperation(value = "Get contract transaction list by contracthash")
     @GetMapping(value = "/{contract_type}/{contract_hash}/transactions")
     public ResponseBean queryContractTxsByPage(@PathVariable("contract_type") @Pattern(regexp = "oep4|OEP4|oep5|OEP5|oep8|OEP8|orc20|ORC20|orc721|ORC721|orc1155|ORC1155|other|OTHER", message = "Incorrect contract type") String contractType,
@@ -89,7 +89,7 @@ public class ContractController {
         return contractService.queryTxsByContractHash(contractType, contractHash, pageNumber, pageSize);
     }
 
-    @RequestLimit(count = 120)
+    @RequestLimit(count = 30)
     @ApiOperation(value = "Get contract transaction list by contracthash(no contract_type param)")
     @GetMapping(value = "/{contract_hash}/transactions")
     public ResponseBean queryContractTxsByPage(@PathVariable("contract_hash") @Length(min = 40, max = 42, message = "Incorrect contract hash") String contractHash,
@@ -101,7 +101,7 @@ public class ContractController {
         return contractService.queryTxsByContractHash(contractHash, pageNumber, pageSize);
     }
 
-    @RequestLimit(count = 60)
+    @RequestLimit(count = 30)
     @ApiOperation(value = "Get dapp binded information")
     @GetMapping(value = "/bindedinfo")
     public ResponseBean queryDappBindedInfo(@RequestParam("dapp_name") String dappNameArrayStr,
@@ -114,7 +114,7 @@ public class ContractController {
     }
 
 
-    @RequestLimit(count = 60)
+    @RequestLimit(count = 30)
     @ApiOperation(value = "Get binded wallet dapp information")
     @GetMapping(value = "/binded-wallet-dapps")
     public ResponseBean queryBindedWalletDappInfo(@RequestParam("start_time") long startTime,
@@ -126,7 +126,7 @@ public class ContractController {
     }
 
 
-    @RequestLimit(count = 60)
+    @RequestLimit(count = 30)
     @ApiOperation(value = "Get binded node dapp information")
     @GetMapping(value = "/binded-node-dapps")
     public ResponseBean queryBindedNodeDappInfo(@RequestParam("start_time") long startTime,
@@ -138,7 +138,7 @@ public class ContractController {
     }
 
 
-    @RequestLimit(count = 60)
+    @RequestLimit(count = 30)
     @ApiOperation(value = "Get Dapp store dapp information")
     @GetMapping(value = "/dappstore-dapps")
     public ResponseBean queryDappstoreDappsInfo(@RequestParam("page_size") @Max(20) @Min(1) Integer pageSize,
@@ -150,7 +150,7 @@ public class ContractController {
     }
 
 
-    @RequestLimit(count = 60)
+    @RequestLimit(count = 30)
     @ApiOperation(value = "Get all Dapp store dapp summary information")
     @GetMapping(value = "/dappstore-dapps/summary")
     public ResponseBean queryDappstoreDappsSummary() {
@@ -160,7 +160,7 @@ public class ContractController {
         return contractService.queryDappstoreDappsSummary();
     }
 
-    @RequestLimit(count = 120)
+    @RequestLimit(count = 30)
     @ApiOperation(value = "Get contract daily aggregations by ont/ong token")
     @GetMapping(value = "/{contract_hash}/daily")
     public ResponseBean queryDailyAggregation(
@@ -174,7 +174,7 @@ public class ContractController {
         return contractService.queryDailyAggregation(contractHash, token, from, to);
     }
 
-    @RequestLimit(count = 120)
+    @RequestLimit(count = 30)
     @ApiOperation(value = "Get address daily aggregations by specific token type")
     @GetMapping(value = "/{contract_hash}/{token_type}/daily")
     public ResponseBean queryDailyAggregationOfTokenType(
@@ -188,6 +188,7 @@ public class ContractController {
         return contractService.queryDailyAggregationOfTokenType(contractHash, tokenType, from, to);
     }
 
+    @RequestLimit(count = 30)
     @ApiOperation(value = "check if contract exist")
     @GetMapping(value = "/checkIfExist/{contract_hash}")
     public ResponseBean checkIfExistContract(@PathVariable("contract_hash") @Length(min = 40, max = 42, message = "Incorrect contract hash") String contractHash) {
